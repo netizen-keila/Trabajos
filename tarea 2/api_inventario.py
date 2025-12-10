@@ -13,7 +13,7 @@ class AlmacenBST:
         self.contador_id = 0 # Contador para IDs autoincrementales
 
     def obtener_siguiente_id(self):
-        """Genera y devuelve el siguiente ID disponible para un nuevo producto."""
+        "Genera y devuelve el siguiente ID disponible para un nuevo producto."
         self.contador_id += 1
         return self.contador_id
 
@@ -30,7 +30,7 @@ class AlmacenBST:
             return self._insertar_recursivo(self.raiz, nuevo_producto)
 
     def _insertar_recursivo(self, nodo_actual: 'Producto', nuevo_producto: 'Producto'):
-        """Función auxiliar recursiva para insertar el nodo."""
+        "Función auxiliar recursiva para insertar el nodo."
         
         # Caso 1: El ID es menor, intentar ir a la izquierda
         if nuevo_producto.id < nodo_actual.id:
@@ -86,7 +86,7 @@ class ListaPedidos:
         """Añade un pedido al final de la lista enlazada."""
         self.contador_id += 1
         nuevo_pedido.id = self.contador_id
-        # ... Lógica para añadir un nuevo nodo al final de la lista
+        # Lógica para añadir un nuevo nodo al final de la lista
         
 from pydantic import BaseModel
 from typing import List, Optional
@@ -123,11 +123,11 @@ app = FastAPI()
 ALMACEN = AlmacenBST()
 PEDIDOS = ListaPedidos()
 
-###  Endpoints de Productos (BST) ###
+# Endpoints de Productos (BST) #
 
 @app.post("/productos/", response_model=ProductoResponse)
 def crear_producto_api(producto: ProductoBase):
-    """Crea un producto y lo almacena en el BST."""
+    "Crea un producto y lo almacena en el BST."
     # Simulación de ID autoincremental
     id_actual = ALMACEN.obtener_siguiente_id() 
     
@@ -143,17 +143,17 @@ def crear_producto_api(producto: ProductoBase):
 
 @app.get("/productos/{id_producto}", response_model=ProductoResponse)
 def consultar_producto_api(id_producto: int):
-    """Consulta un producto por ID en el BST."""
+    "Consulta un producto por ID en el BST."
     producto = ALMACEN.consultar_producto(id_producto)
     if not producto:
         raise HTTPException(status_code=404, detail="Producto no encontrado")
     return producto
 
-###  Endpoints de Pedidos (Lista Enlazada) ###
+# Endpoints de Pedidos (Lista Enlazada) #
 
 @app.post("/pedidos/", response_model=PedidoResponse)
 def crear_pedido_api(pedido_data: PedidoBase):
-    """Crea un nuevo pedido y lo almacena en la Lista Enlazada."""
+    "Crea un nuevo pedido y lo almacena en la Lista Enlazada."
     
     # Aquí deberías verificar que los IDs de los productos existan en el ALMACEN (BST)
     
@@ -166,7 +166,7 @@ def crear_pedido_api(pedido_data: PedidoBase):
 
 @app.get("/pedidos/{id_pedido}", response_model=PedidoResponse)
 def consultar_pedido_api(id_pedido: int):
-    """Consulta información de pedido por ID en la Lista Enlazada."""
+    "Consulta información de pedido por ID en la Lista Enlazada."
     pedido = PEDIDOS.consultar_pedido(id_pedido)
     if not pedido:
         raise HTTPException(status_code=404, detail="Pedido no encontrado")
@@ -174,21 +174,22 @@ def consultar_pedido_api(id_pedido: int):
 
 @app.put("/pedidos/{id_pedido}", response_model=PedidoResponse)
 def actualizar_pedido_api(id_pedido: int, pedido_data: PedidoBase):
-    """Actualiza un pedido existente en la Lista Enlazada."""
-    # ... Lógica para buscar el nodo y actualizarlo
+    "Actualiza un pedido existente en la Lista Enlazada."
+    # Lógica para buscar el nodo y actualizarlo
     pass # Reemplazar con lógica
 
 @app.delete("/pedidos/{id_pedido}", status_code=204)
 def eliminar_pedido_api(id_pedido: int):
-    """Elimina un pedido de la Lista Enlazada."""
-    # ... Lógica para eliminar el nodo de la lista
+    "Elimina un pedido de la Lista Enlazada."
+    # Lógica para eliminar el nodo de la lista
     pass # Reemplazar con lógica
 
 @app.get("/pedidos/", response_model=List[PedidoResponse])
 def listar_pedidos_api():
-    """Lista todos los pedidos de la Lista Enlazada."""
+    "Lista todos los pedidos de la Lista Enlazada."
     return PEDIDOS.listar_todos() # Este método debe recorrer la lista y devolver todos los pedidos
 
 if __name__ == "__main__":
     import uvicorn
+
     uvicorn.run(app, host="127.0.0.1", port=8000)
